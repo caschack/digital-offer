@@ -1,0 +1,32 @@
+uuid: e7d9c39a-ab5c-43f9-8116-4d7bfe2bd470
+langcode: da
+status: true
+dependencies:
+  module:
+    - flat_taxonomy
+    - scheduler
+    - taxonomy_unique
+third_party_settings:
+  flat_taxonomy:
+    flat: 1
+  scheduler:
+    expand_fieldset: when_required
+    fields_display_mode: vertical_tab
+    publish_enable: false
+    publish_past_date: error
+    publish_past_date_created: false
+    publish_required: false
+    publish_revision: false
+    publish_touch: false
+    show_message_after_update: true
+    unpublish_enable: false
+    unpublish_required: false
+    unpublish_revision: false
+  taxonomy_unique:
+    enabled: true
+    message: 'Term "%term" already exists in vocabulary "%vocabulary".'
+name: 'Target group'
+vid: target_group
+description: null
+weight: 0
+new_revision: false

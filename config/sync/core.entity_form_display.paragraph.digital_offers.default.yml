@@ -1,0 +1,44 @@
+uuid: 80ebb8fc-7507-41e4-8bfd-0e414c90ac54
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.digital_offers.field_digital_categories
+    - field.field.paragraph.digital_offers.field_digital_offer_viewfield
+    - field.field.paragraph.digital_offers.field_title
+    - paragraphs.paragraphs_type.digital_offers
+  module:
+    - select2
+    - viewfield
+id: paragraph.digital_offers.default
+targetEntityType: paragraph
+bundle: digital_offers
+mode: default
+content:
+  field_digital_categories:
+    type: select2_entity_reference
+    weight: 1
+    region: content
+    settings:
+      width: 100%
+      autocomplete: false
+      match_operator: CONTAINS
+      match_limit: 10
+    third_party_settings: {  }
+  field_digital_offer_viewfield:
+    type: viewfield_select
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_title:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

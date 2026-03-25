@@ -1,0 +1,29 @@
+uuid: b13bcb34-8a20-42ea-b9b2-d6209ac767d6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_digital_offer_categories
+    - node.type.digital_offer
+    - taxonomy.vocabulary.digital_offer_categories
+id: node.digital_offer.field_digital_offer_categories
+field_name: field_digital_offer_categories
+entity_type: node
+bundle: digital_offer
+label: 'Digital offer categories'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      digital_offer_categories: digital_offer_categories
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,27 @@
+uuid: ba2fd910-4b9b-44a7-a8f5-4761cb2172d5
+langcode: en
+status: true
+dependencies:
+  module:
+    - linkit
+name: 'Basic digital'
+format: basic_digital
+weight: 0
+filters:
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: true
+    weight: -10
+    settings:
+      allowed_html: '<br> <p> <h2 class="card-grid__title"> <h3> <h4> <h5> <h6> <strong> <em>'
+      filter_html_help: true
+      filter_html_nofollow: false
+  linkit:
+    id: linkit
+    provider: linkit
+    status: true
+    weight: 0
+    settings:
+      title: true
+      media_substitution: metadata

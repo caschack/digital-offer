@@ -1,0 +1,11 @@
+name: 'Digital offer'
+type: module
+description: 'Modul til digitale tilbud i DPL CMS'
+package: 'Local'
+core_version_requirement: ^10
+
+dependencies:
+  - viewfield:viewfield
+  - views_ajax_history:views_ajax_history
+  - views_argument_token:views_argument_token
+  - facets:facets_exposed_filters

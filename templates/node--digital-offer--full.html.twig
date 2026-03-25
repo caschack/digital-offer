@@ -1,0 +1,84 @@
+{% set link_url = node.field_digital_offer_link.uri %}
+
+<article {{ attributes }}>
+	{% set title = content.field_hero_title.0|default(label) %}
+	{% if node.hasField('field_display_titles') and
+        node.get('field_display_titles').getString() == '1' %}
+		<div class="hero">
+			<div class="hero__image">
+				<div class="media-container">
+					<div class="media-container__media">
+						<figure class="image-credited">
+							<div class="image-credited__image">
+								{{ content.field_teaser_image }}
+							</div>
+						</figure>
+					</div>
+				</div>
+			</div>
+			<div class="hero__content">
+				{% if link_url %}
+					<div class="hero__btn">
+						<a class="dpl-online-btn" href="{{ link_url }}" target="_blank" rel="noopener">
+							<span class="dpl-online-btn__icon"></span>
+							<span class="dpl-online-btn__text">{{ 'Access'|t({}, {'context': 'Digital offer'}) }}
+								{{ title }}</span>
+						</a>
+					</div>
+				{% endif %}
+				<div class="hero__meta">
+					<a href="/digital-offers" class="tag tag--large tag--fill">{{ 'Digital offers'|t }}</a>
+				</div>
+				<h1 class="hero__title">
+					{{ title }}
+				</h1>
+				<div class="hero__subtitle">
+					{{ content.field_subtitle }}</div>
+				<div class="hero__tags">
+					{% if (content.field_digital_offer_categories.0) %}
+						<div class="page__categories">
+							{{ content.field_digital_offer_categories }}
+						</div>
+					{% endif %}
+					{% if (content.field_digital_offer_access.0) %}
+						<div class="page__access">
+							{{ content.field_digital_offer_access }}
+						</div>
+					{% endif %}
+					{% if (content.field_digital_offer_platform.0) %}
+						<div class="page__platform">
+							{{ content.field_digital_offer_platform }}
+						</div>
+					{% endif %}
+					{% if (content.field_digital_offer_target_group.0) %}
+						<div class="page__target_group">
+							{{ content.field_digital_offer_target_group }}
+						</div>
+					{% endif %}
+				</div>
+			</div>
+		</div>
+	{% else %}
+		{# We want the title to still be available for SEO/Accessibility. #}
+		<h1 class="hide-visually">{{ title }}</h1>
+	{% endif %}
+
+	{{ content.field_paragraphs }}
+	{% if (content.field_tags.0) %}
+		<div class="page__tags">
+			{{ content.field_tags }}
+		</div>
+	{% endif %}
+	{% if node.hasField('field_digital_offer_related') and
+        node.get('field_digital_offer_related').getString() == '1' %}<div class="card-grid digital mt-64">
+	{{ drupal_view('related_digital_offers', 'block_2') }}  <a href="/digital-offers" target="_self" class="link-with-icon arrow__hover--right-small mt-64">
+    <div class="link-with-icon__icon link-with-icon__icon--rotate-180">
+      <img class="invert" src="/themes/custom/novel/assets/dpl-design-system/icons/collection/ArrowBack.svg" alt="" />
+    </div>
+    {{ 'Go to All Digital Offers'|t }}
+    {{ source(baseIconPath ~ '/arrow-ui/icon-arrow-ui-small-right.svg') }}
+  </a></div>
+	{% endif %}
+	
+
+</article>

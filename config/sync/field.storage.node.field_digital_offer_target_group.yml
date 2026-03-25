@@ -1,0 +1,20 @@
+uuid: b923c8b2-40e2-4a0c-863c-4fa8c26a33f8
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_digital_offer_target_group
+field_name: field_digital_offer_target_group
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

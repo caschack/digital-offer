@@ -1,0 +1,6 @@
+services:
+  digital_offer.event_subscriber:
+    class: Drupal\digital_offer\EventSubscriber\OverlayConfigEventSubscriber
+    autowire: true
+    tags:
+      - { name: event_subscriber }

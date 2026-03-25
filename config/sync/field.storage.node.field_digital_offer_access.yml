@@ -1,0 +1,20 @@
+uuid: 8ea3f1c3-8304-41cf-87d9-a0302c8adb6f
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+id: node.field_digital_offer_access
+field_name: field_digital_offer_access
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

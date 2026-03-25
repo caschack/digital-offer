@@ -1,0 +1,32 @@
+uuid: 88c36f1a-f043-4b9c-a186-a2fb6e913c3d
+langcode: da
+status: true
+dependencies:
+  module:
+    - flat_taxonomy
+    - scheduler
+    - taxonomy_unique
+third_party_settings:
+  flat_taxonomy:
+    flat: 1
+  scheduler:
+    expand_fieldset: when_required
+    fields_display_mode: vertical_tab
+    publish_enable: false
+    publish_past_date: error
+    publish_past_date_created: false
+    publish_required: false
+    publish_revision: false
+    publish_touch: false
+    show_message_after_update: true
+    unpublish_enable: false
+    unpublish_required: false
+    unpublish_revision: false
+  taxonomy_unique:
+    enabled: true
+    message: 'Term "%term" already exists in vocabulary "%vocabulary".'
+name: 'Digital offer access'
+vid: digital_offer_access
+description: null
+weight: 0
+new_revision: false

@@ -1,0 +1,22 @@
+uuid: c7058f37-122f-4f05-954a-ea8f744f0704
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+id: breadcrumb_pattern_digital
+label: 'Breadcrumb pattern digital'
+type: 'canonical_entities:node'
+pattern: '[dpl_breadcrumb:breadcrumb-url-alias]'
+selection_criteria:
+  87a5148a-6753-4b5f-ae4e-43067fbb9169:
+    id: 'entity_bundle:node'
+    negate: false
+    uuid: 87a5148a-6753-4b5f-ae4e-43067fbb9169
+    context_mapping:
+      node: node
+    bundles:
+      digital_offer: digital_offer
+selection_logic: and
+weight: -5
+relationships: {  }

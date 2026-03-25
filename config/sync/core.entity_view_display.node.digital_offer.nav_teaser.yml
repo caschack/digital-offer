@@ -1,0 +1,57 @@
+uuid: 4ca72946-5c2a-41c9-8d04-25eb1cb6bc94
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.nav_teaser
+    - field.field.node.digital_offer.field_breadcrumb_parent
+    - field.field.node.digital_offer.field_digital_offer_access
+    - field.field.node.digital_offer.field_digital_offer_categories
+    - field.field.node.digital_offer.field_digital_offer_link
+    - field.field.node.digital_offer.field_digital_offer_platform
+    - field.field.node.digital_offer.field_digital_offer_related
+    - field.field.node.digital_offer.field_digital_offer_target_group
+    - field.field.node.digital_offer.field_display_titles
+    - field.field.node.digital_offer.field_hero_title
+    - field.field.node.digital_offer.field_paragraphs
+    - field.field.node.digital_offer.field_subtitle
+    - field.field.node.digital_offer.field_tags
+    - field.field.node.digital_offer.field_teaser_image
+    - field.field.node.digital_offer.field_teaser_text
+    - node.type.digital_offer
+  module:
+    - user
+id: node.digital_offer.nav_teaser
+targetEntityType: node
+bundle: digital_offer
+mode: nav_teaser
+content:
+  field_subtitle:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 100
+    region: content
+hidden:
+  field_breadcrumb_parent: true
+  field_digital_offer_access: true
+  field_digital_offer_categories: true
+  field_digital_offer_link: true
+  field_digital_offer_platform: true
+  field_digital_offer_related: true
+  field_digital_offer_target_group: true
+  field_display_titles: true
+  field_hero_title: true
+  field_paragraphs: true
+  field_tags: true
+  field_teaser_image: true
+  field_teaser_text: true
+  langcode: true
+  preview_token: true
+  search_api_excerpt: true

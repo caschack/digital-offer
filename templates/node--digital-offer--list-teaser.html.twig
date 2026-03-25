@@ -1,0 +1,22 @@
+{% set publication_date = node.created.value %}
+{% set link_url = node.field_digital_offer_link.uri %}
+
+{% if node.field_publication_date.value is not empty %}
+  {% set publication_date = node.field_publication_date.value|date('U') %}
+{% endif %}
+
+{{ include('@digital_offer/components/list-item.html.twig'
+  , {
+  attributes: attributes,
+  url: url,
+  baseIconPath: baseIconPath,
+  title: label.0,
+  image: content.field_teaser_image.0,
+  categories: content.field_digital_offer_categories,
+  platform: content.field_digital_offer_platform,
+  access: content.field_digital_offer_access,
+  publication_date: publication_date|format_date('date_full_month'),
+  description: content.field_teaser_text.0|default(content.field_subtitle),
+  bottom: content.field_branch,
+  link: link_url,
+}, false) }}

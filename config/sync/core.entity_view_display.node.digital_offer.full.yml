@@ -1,0 +1,115 @@
+uuid: ba9693ef-1d48-47e5-8047-a3637554c83b
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.node.full
+    - field.field.node.digital_offer.field_breadcrumb_parent
+    - field.field.node.digital_offer.field_digital_offer_access
+    - field.field.node.digital_offer.field_digital_offer_categories
+    - field.field.node.digital_offer.field_digital_offer_link
+    - field.field.node.digital_offer.field_digital_offer_platform
+    - field.field.node.digital_offer.field_digital_offer_related
+    - field.field.node.digital_offer.field_digital_offer_target_group
+    - field.field.node.digital_offer.field_display_titles
+    - field.field.node.digital_offer.field_hero_title
+    - field.field.node.digital_offer.field_paragraphs
+    - field.field.node.digital_offer.field_subtitle
+    - field.field.node.digital_offer.field_tags
+    - field.field.node.digital_offer.field_teaser_image
+    - field.field.node.digital_offer.field_teaser_text
+    - node.type.digital_offer
+  module:
+    - entity_reference_revisions
+    - user
+id: node.digital_offer.full
+targetEntityType: node
+bundle: digital_offer
+mode: full
+content:
+  field_digital_offer_access:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 8
+    region: content
+  field_digital_offer_categories:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 6
+    region: content
+  field_digital_offer_platform:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 7
+    region: content
+  field_digital_offer_target_group:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 9
+    region: content
+  field_hero_title:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_paragraphs:
+    type: entity_reference_revisions_entity_view
+    label: hidden
+    settings:
+      view_mode: default
+      link: ''
+    third_party_settings: {  }
+    weight: 3
+    region: content
+  field_subtitle:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_tags:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  field_teaser_image:
+    type: entity_reference_entity_view
+    label: hidden
+    settings:
+      view_mode: paragraph_wide
+      link: false
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  links:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 5
+    region: content
+hidden:
+  field_breadcrumb_parent: true
+  field_digital_offer_link: true
+  field_digital_offer_related: true
+  field_display_titles: true
+  field_teaser_text: true
+  langcode: true
+  preview_token: true
+  search_api_excerpt: true

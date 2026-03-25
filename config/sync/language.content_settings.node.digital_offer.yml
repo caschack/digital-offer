@@ -1,0 +1,11 @@
+uuid: 5e1d3d55-0d5e-4a69-8544-9691313bd98e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.digital_offer
+id: node.digital_offer
+target_entity_type_id: node
+target_bundle: digital_offer
+default_langcode: da
+language_alterable: false

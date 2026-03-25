@@ -1,0 +1,7 @@
+<div class="content-list digital">
+  {% for row in rows %}
+    <div class="content-list__item {{ row.shouldBeStacked ? ' content-list__item--stacked' }}">
+      {{ row.content }}
+    </div>
+  {% endfor %}
+</ul>

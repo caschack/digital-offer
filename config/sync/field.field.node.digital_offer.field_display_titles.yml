@@ -1,0 +1,21 @@
+uuid: e265e287-52e9-4059-b2f7-8e17b1514ca6
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_display_titles
+    - node.type.digital_offer
+id: node.digital_offer.field_display_titles
+field_name: field_display_titles
+entity_type: node
+bundle: digital_offer
+label: 'Display titles'
+description: 'By default, titles and subtitles are not displayed on pages. If you wish to have it displayed, you can enable this setting.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

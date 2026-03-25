@@ -1,0 +1,11 @@
+uuid: 3dbabd69-6efd-4d39-9783-958a48c18ce4
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.digital_offer_platform
+id: taxonomy_term.digital_offer_platform
+target_entity_type_id: taxonomy_term
+target_bundle: digital_offer_platform
+default_langcode: da
+language_alterable: false

@@ -1,0 +1,167 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+use Drupal\node\NodeInterface;
+use Drupal\Core\Theme\Registry;
+
+
+/**
+ * Implements hook_page_attachments().
+ */
+function digital_offer_page_attachments(array &$attachments): void {
+  // Get current route.
+  $route_name = \Drupal::routeMatch()->getRouteName();
+
+  // Check for your specific route.
+  if ($route_name === 'view.digital_offers.page_1') {
+    $attachments['#attached']['library'][] = 'digital_offer/digital_offer';
+  }
+}
+
+/**
+ * Implements hook_theme().
+ */
+function digital_offer_theme($existing, $type, $theme, $path): array {
+  return [
+    // View wrapper.
+    'views_view__digital_offers__page_1' => [
+      'base hook' => 'views_view',
+      'template' => 'views-view--digital-offers--page-1',
+      'path' => $path . '/templates/views',
+    ],
+
+    // Unformatted rows.
+    'views_view_unformatted__digital_offers__page_1' => [
+      'base hook' => 'views_view_unformatted',
+      'template' => 'views-view-unformatted--digital-offers--page-1',
+      'path' => $path . '/templates/views',
+    ],
+
+  ];
+}
+
+/**
+ * Implements hook_form_alter().
+ */
+function digital_offer_form_alter(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (in_array($form_id, ['node_digital_offer_form', 'node_digital_offer_edit_form'], TRUE)) {
+    _digital_offer_form_alter_node_digital_offer($form, $form_state, $form_id);
+  }
+}
+
+/**
+ * Alter add/edit form for node bundle digital_offer.
+ */
+function _digital_offer_form_alter_node_digital_offer(array &$form, FormStateInterface $form_state, string $form_id): void {
+  if (!empty($form['field_display_titles'])) {
+    // OBS: bedre at hente #name dynamisk, så states virker uanset widget.
+    $name = $form['field_display_titles']['widget'][0]['value']['#name'] ?? 'field_display_titles[value]';
+
+    $inactive_state = [
+      ':input[name="' . $name . '"]' => ['checked' => FALSE],
+    ];
+
+    if (isset($form['field_hero_title'])) {
+      $form['field_hero_title']['#states']['invisible'] = $inactive_state;
+    }
+    if (isset($form['field_subtitle'])) {
+      $form['field_subtitle']['#states']['invisible'] = $inactive_state;
+    }
+  }
+}
+
+/**
+ * Implements hook_theme_registry_alter().
+ */
+function digital_offer_theme_registry_alter(array &$theme_registry): void {
+  $module_path = \Drupal::service('extension.list.module')->getPath('digital_offer');
+  $templates_path = $module_path . '/templates';
+  $views_templates_path = $module_path . '/templates/views';
+
+  // Helper: ensure a suggestion hook exists by cloning a base hook.
+  $ensure_hook = static function (string $hook, string $base) use (&$theme_registry): void {
+    if (!isset($theme_registry[$hook]) && isset($theme_registry[$base])) {
+      $theme_registry[$hook] = $theme_registry[$base];
+    }
+  };
+
+  // Helper: point an existing hook at a specific template + path in this module.
+  $point_to = static function (string $hook, string $template, string $path) use (&$theme_registry, $module_path): void {
+    if (!isset($theme_registry[$hook])) {
+      return;
+    }
+
+    // Make Drupal treat this as coming from the module.
+    $theme_registry[$hook]['type'] = 'module';
+    $theme_registry[$hook]['theme path'] = $module_path;
+
+    // Where Twig should be loaded from + which file (without .html.twig).
+    $theme_registry[$hook]['path'] = $path;
+    $theme_registry[$hook]['template'] = $template;
+  };
+
+  // -----------------------------
+  // Node templates (custom hooks).
+  // -----------------------------
+  $node_map = [
+    'node__digital_offer__full' => 'node--digital-offer--full',
+    'node__digital_offer__list_teaser' => 'node--digital-offer--list-teaser',
+    'node__digital_offer__nav_spot' => 'node--digital-offer--nav-spot',
+  ];
+
+  foreach ($node_map as $hook => $template) {
+    $ensure_hook($hook, 'node');
+    $point_to($hook, $template, $templates_path);
+  }
+
+  // -----------------------------------------
+  // Field templates (field__FIELD_NAME hooks).
+  // -----------------------------------------
+  $fields = [
+    'field_digital_offer_categories',
+    'field_digital_offer_platform',
+    'field_digital_offer_access',
+    'field_digital_offer_target_group',
+  ];
+
+  foreach ($fields as $field_name) {
+    $hook = "field__{$field_name}";
+    $template = 'field--' . str_replace('_', '-', $field_name);
+
+    $ensure_hook($hook, 'field');
+    $point_to($hook, $template, $templates_path);
+  }
+
+  // -----------------------------------------
+  // Paragraph templates (paragraph__BUNDLE hooks).
+  // -----------------------------------------
+  $paragraph_map = [
+    // Twig: paragraph--digital-offers.html.twig
+    'paragraph__digital_offers__default' => 'paragraph--digital-offers--default',
+
+    // (Valgfrit) Twig: paragraph--digital-offers--default.html.twig
+    // Uncomment if you actually create that file and want it to be used.
+    // 'paragraph__digital_offers__default' => 'paragraph--digital-offers--default',
+  ];
+
+  foreach ($paragraph_map as $hook => $template) {
+    $ensure_hook($hook, 'paragraph');
+    $point_to($hook, $template, $templates_path);
+  }
+}
+
+/**
+ * Implements hook_preprocess_node().
+ *
+ * Attaches the digital_offer library (CSS/JS) when rendering nodes
+ * of the content type "digital_offer".
+ *
+ * Applies to all view modes (e.g. full, teaser).
+ */
+function digital_offer_preprocess_node(array &$variables): void {
+  $node = $variables['node'] ?? NULL;
+
+  if ($node && $node->bundle() === 'digital_offer') {
+    $variables['#attached']['library'][] = 'digital_offer/digital_offer';
+  }
+}

@@ -1,0 +1,32 @@
+uuid: 23fdac45-79bd-427d-ac64-95bd96c22705
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.basic_digital
+  module:
+    - ckeditor5
+format: basic_digital
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - heading
+      - bold
+      - italic
+      - style
+  plugins:
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+        - heading5
+        - heading6
+    ckeditor5_style:
+      styles:
+        -
+          label: 'Card grid title'
+          element: '<h2 class="card-grid__title">'
+image_upload:
+  status: false

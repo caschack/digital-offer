@@ -1,0 +1,37 @@
+uuid: 7fe429d7-6155-4d1e-b507-afdcb0702d88
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.digital_offers.field_digital_categories
+    - field.field.paragraph.digital_offers.field_digital_offer_viewfield
+    - field.field.paragraph.digital_offers.field_title
+    - paragraphs.paragraphs_type.digital_offers
+  module:
+    - viewfield
+id: paragraph.digital_offers.default
+targetEntityType: paragraph
+bundle: digital_offers
+mode: default
+content:
+  field_digital_offer_viewfield:
+    type: viewfield_default
+    label: hidden
+    settings:
+      view_title: hidden
+      always_build_output: false
+      empty_view_title: hidden
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  field_title:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_digital_categories: true
+  search_api_excerpt: true

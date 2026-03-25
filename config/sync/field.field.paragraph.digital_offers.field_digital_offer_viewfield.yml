@@ -1,0 +1,64 @@
+uuid: 8d850af4-3778-4581-a64f-54cb98cdc721
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_digital_offer_viewfield
+    - paragraphs.paragraphs_type.digital_offers
+    - views.view.related_digital_offers
+  module:
+    - viewfield
+id: paragraph.digital_offers.field_digital_offer_viewfield
+field_name: field_digital_offer_viewfield
+entity_type: paragraph
+bundle: digital_offers
+label: 'Digital Offer Viewfield'
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    target_uuid: 744a19db-a6df-49b1-a2db-b827b2d4ec83
+    display_id: block_1
+    arguments: '[paragraph:field_digital_categories:0:target_id]'
+    items_to_display: ''
+    token_help: ''
+default_value_callback: ''
+settings:
+  force_default: false
+  allowed_views:
+    related_digital_offers: related_digital_offers
+    articles: '0'
+    branches: '0'
+    content: '0'
+    firstaccessiondate_content_admin: '0'
+    digital_offers: '0'
+    editorial_search: '0'
+    entity_clone_template: '0'
+    entity_reference_content: '0'
+    entity_reference_event_instance: '0'
+    entity_reference_event_series: '0'
+    event_instance_list: '0'
+    events: '0'
+    event_series_admin: '0'
+    files: '0'
+    go_categories: '0'
+    importable_content: '0'
+    media_library: '0'
+    user_admin_people: '0'
+    redirect: '0'
+    scheduled_jobs: '0'
+    watchdog: '0'
+    webform_submissions: '0'
+  allowed_display_types:
+    block: block
+    default: '0'
+    embed: '0'
+    entity_reference: '0'
+    graphql: '0'
+    page: '0'
+  handler: 'default:view'
+  handler_settings:
+    target_bundles: null
+    auto_create: false
+field_type: viewfield

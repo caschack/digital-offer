@@ -1,0 +1,27 @@
+uuid: e26523fa-110a-4748-900d-f578f3f1b760
+langcode: en
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.digital_offers.field_digital_categories
+    - field.field.paragraph.digital_offers.field_digital_offer_viewfield
+    - field.field.paragraph.digital_offers.field_title
+    - paragraphs.paragraphs_type.digital_offers
+id: paragraph.digital_offers.preview
+targetEntityType: paragraph
+bundle: digital_offers
+mode: preview
+content:
+  field_digital_categories:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_digital_offer_viewfield: true
+  field_title: true
+  search_api_excerpt: true

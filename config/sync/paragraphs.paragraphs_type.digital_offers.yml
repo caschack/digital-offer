@@ -1,0 +1,16 @@
+uuid: 19404b8c-c5b1-4f14-ad78-bbb6a4f67611
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs_ee
+third_party_settings:
+  paragraphs_ee:
+    paragraphs_categories:
+      content_elements: content_elements
+id: digital_offers
+label: 'Digital offers'
+icon_uuid: null
+icon_default: null
+description: ''
+behavior_plugins: {  }

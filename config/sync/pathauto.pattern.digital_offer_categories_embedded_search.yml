@@ -1,0 +1,22 @@
+uuid: 9351fa8b-99fa-4fc6-bdf9-6f599de7cc4c
+langcode: en
+status: true
+dependencies:
+  module:
+    - taxonomy
+id: digital_offer_categories_embedded_search
+label: 'Digital offer categories - embedded search'
+type: 'canonical_entities:taxonomy_term'
+pattern: '/search/web/digital-categories/[term:name]'
+selection_criteria:
+  6e980cc3-ce62-4faf-b3a4-88cac2c91135:
+    id: 'entity_bundle:taxonomy_term'
+    negate: false
+    uuid: 6e980cc3-ce62-4faf-b3a4-88cac2c91135
+    context_mapping:
+      taxonomy_term: taxonomy_term
+    bundles:
+      digital_offer_categories: digital_offer_categories
+selection_logic: and
+weight: -5
+relationships: {  }

@@ -1,0 +1,6 @@
+digital_offer:
+  css:
+    theme: 
+      css/digital_offer.css: {}
+  js:
+    js/digital_offer.js: {}

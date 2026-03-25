@@ -1,0 +1,23 @@
+uuid: c3827543-847f-4b72-909b-ec5ff340f34e
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_digital_offer_related
+    - node.type.digital_offer
+id: node.digital_offer.field_digital_offer_related
+field_name: field_digital_offer_related
+entity_type: node
+bundle: digital_offer
+label: 'Digital offer related'
+description: 'Show a related content block at the bottom og the digital offer based on assigned offer categories.'
+required: false
+translatable: false
+default_value:
+  -
+    value: 1
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

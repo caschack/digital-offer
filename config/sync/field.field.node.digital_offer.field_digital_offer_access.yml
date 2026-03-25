@@ -1,0 +1,29 @@
+uuid: 30048da5-00e2-481c-bcb2-f13e15a56699
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_digital_offer_access
+    - node.type.digital_offer
+    - taxonomy.vocabulary.digital_offer_access
+id: node.digital_offer.field_digital_offer_access
+field_name: field_digital_offer_access
+entity_type: node
+bundle: digital_offer
+label: 'Digital offer access'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      digital_offer_access: digital_offer_access
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference
